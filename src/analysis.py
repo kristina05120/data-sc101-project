@@ -21,6 +21,11 @@ def main():
     for m, c in accidents_by_month(data).items():
         print(f"  {m} месяц: {c}")
 
+    print("Сравнение двух регионов:")
+    for r, c in compare_two_regions(data, "Московская область", "г. Москва").items():
+        print(f"  {r}: {c}")
+    print(f"Среднее число погибших на одно ДТП: {fatalities_per_accident(data):.3f}")
+
 if __name__ == "__main__":
     main()
 
@@ -39,3 +44,14 @@ def accidents_by_month(data):
         m = row['crash_date'][4:6]
         months[m] = months.get(m, 0) + 1
     return dict(sorted(months.items()))
+
+def compare_two_regions(data, r1, r2):
+    """5. Сравнение двух регионов"""
+    c1 = sum(1 for row in data if row['reg_name'] == r1)
+    c2 = sum(1 for row in data if row['reg_name'] == r2)
+    return {r1: c1, r2: c2}
+
+def fatalities_per_accident(data):
+    """6. Среднее число погибших на одно ДТП"""
+    total_fatal = sum(int(row['fatalities_amount']) for row in data if row['fatalities_amount'])
+    return total_fatal / len(data) if data else 0
