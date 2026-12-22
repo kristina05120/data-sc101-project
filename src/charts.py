@@ -17,3 +17,19 @@ ax.set_xlabel("Месяц")
 ax.set_ylabel("Количество ДТП")
 fig.savefig(os.path.join(base, "charts", "line_monthly.png"), dpi=160, bbox_inches="tight")
 plt.close(fig)
+
+region_counts = {}
+for row in data:
+    r = row['reg_name']
+    region_counts[r] = region_counts.get(r, 0) + 1
+top10 = sorted(region_counts.items(), key=lambda x: x[1], reverse=True)[:10]
+names = [x[0] for x in top10]
+values = [x[1] for x in top10]
+fig, ax = plt.subplots(figsize=(10, 6))
+ax.barh(names, values)
+ax.set_title("Топ-10 регионов по количеству ДТП")
+ax.set_xlabel("Количество ДТП")
+ax.set_ylabel("Регион")
+ax.set_xlim(left=0)
+fig.savefig(os.path.join(base, "charts", "bar_top_regions.png"), dpi=160, bbox_inches="tight")
+plt.close(fig)
